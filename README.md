@@ -2,9 +2,9 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Đấu trường Tư tưởng Hồ Chí Minh — 1500 Câu • Leo Rank</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -275,13 +275,12 @@
         <p class="text-sm text-slate-500">Xếp theo RP tích lũy. Đăng ký tài khoản để tên của bạn xuất hiện trên bảng.</p>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="openServerConfig()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 hover:bg-slate-50 text-navy-800 transition">⚙️ Máy chủ</button>
         <button onclick="goHome()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 hover:bg-slate-50 text-navy-800 transition">← Trang chủ</button>
       </div>
     </div>
     <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-fit mb-4">
       <button id="lbTabLocal" onclick="switchLbTab('local')" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-navy-900 shadow-xs transition">💻 Máy này</button>
-      <button id="lbTabServer" onclick="switchLbTab('server')" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 transition">🌐 Máy chủ</button>
+      <button id="lbTabServer" onclick="switchLbTab('server')" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 transition">🌐 Chung</button>
     </div>
     <div id="lbContent" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6"></div>
   </main>
@@ -347,8 +346,8 @@
         <input id="regEmail" type="email" placeholder="vd@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-200 outline-none" />
         <label class="block text-xs font-bold text-slate-600">Mật khẩu (≥ 4 ký tự)</label>
         <input id="regPass" type="password" placeholder="••••••" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-200 outline-none" />
-        <p class="text-[11px] text-slate-500 leading-relaxed pt-1">Khi đăng ký, thông tin tài khoản sẽ được gửi tới <strong>máy chủ</strong> (nếu đã cấu hình) hoặc mở sẵn thư Gmail gửi về <strong>bussulol1407@gmail.com</strong>. Tiến độ đang chơi với tư cách Khách sẽ được chuyển sang tài khoản mới.</p>
-        <button onclick="doRegister()" class="w-full py-2.5 rounded-xl text-sm font-extrabold bg-navy-700 hover:bg-navy-800 text-white shadow-sm transition">🚀 Đăng ký &amp; Gửi thông tin</button>
+        <p class="text-[11px] text-slate-500 leading-relaxed pt-1">Tài khoản lưu trên trình duyệt này. Sau khi đăng ký, <strong>tên, RP và cấp bậc</strong> của bạn hiện trên bảng xếp hạng chung cho người xem trang. Tiến độ khi là Khách sẽ được chuyển sang tài khoản mới.</p>
+        <button onclick="doRegister()" class="w-full py-2.5 rounded-xl text-sm font-extrabold bg-navy-700 hover:bg-navy-800 text-white shadow-sm transition">🚀 Đăng ký</button>
       </div>
       <div id="authLoginForm" class="hidden space-y-2.5">
         <label class="block text-xs font-bold text-slate-600">Tên đăng nhập hoặc Email</label>
@@ -359,42 +358,6 @@
         <p class="text-[11px] text-slate-500">Tài khoản được lưu trên trình duyệt này (localStorage).</p>
       </div>
       <p id="authMsg" class="text-xs mt-3 font-semibold"></p>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: SERVER CONFIG ================= -->
-  <div id="serverOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 fade-in border border-slate-200 my-6 max-h-[92vh] overflow-y-auto custom-scroll">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-lg font-extrabold text-navy-900">⚙️ Cấu hình máy chủ (tùy chọn)</h3>
-        <button onclick="closeServerConfig()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
-      </div>
-      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">Dán URL Web App của Google Apps Script (miễn phí) hoặc API của bạn để nhận <strong>đăng ký tài khoản</strong>, <strong>cập nhật điểm</strong> và trả về <strong>bảng xếp hạng</strong>. Nếu chưa cấu hình, ứng dụng sẽ mở Gmail soạn sẵn thư gửi về <strong>bussulol1407@gmail.com</strong>.</p>
-      <div class="flex flex-col sm:flex-row gap-2 mb-2">
-        <input id="serverUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-200 outline-none" />
-        <div class="flex gap-2">
-          <button onclick="saveServerUrl()" class="px-4 py-2 rounded-xl text-xs font-bold bg-navy-700 hover:bg-navy-800 text-white transition">Lưu URL</button>
-          <button onclick="testServer()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">Kiểm tra</button>
-          <button onclick="clearServerUrl()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-rose-50 text-slate-700 transition">Xóa</button>
-        </div>
-      </div>
-      <p id="serverMsg" class="text-xs font-semibold text-slate-600 mb-3"></p>
-      <details class="bg-slate-50 rounded-2xl border border-slate-200 p-3 mb-3">
-        <summary class="cursor-pointer text-sm font-bold text-navy-900">📜 Hướng dẫn tạo máy chủ miễn phí bằng Google Apps Script (nhận email về Gmail của bạn)</summary>
-        <ol class="list-decimal ml-5 mt-2 space-y-1 text-xs text-slate-600 leading-relaxed">
-          <li>Mở <strong>Google Sheets</strong> → tạo bảng tính mới → menu <strong>Tiện ích mở rộng (Extensions) → Apps Script</strong>.</li>
-          <li>Xóa hết mã mặc định, dán toàn bộ đoạn mã bên dưới rồi bấm <strong>Lưu</strong>.</li>
-          <li>Bấm <strong>Triển khai (Deploy) → Triển khai mới (New deployment) → Loại: Ứng dụng web (Web app)</strong>.</li>
-          <li>Chọn <strong>Thực thi bởi: Tôi (Me)</strong> và <strong>Ai có quyền truy cập: Bất kỳ ai (Anyone)</strong> → Triển khai → cấp quyền.</li>
-          <li>Sao chép URL kết thúc bằng <strong>/exec</strong> → dán vào ô URL ở trên → bấm <strong>Lưu URL</strong>.</li>
-        </ol>
-        <pre id="appsScriptCode" class="mt-3 p-3 rounded-xl bg-navy-900 text-emerald-200 text-[10px] sm:text-[11px] whitespace-pre-wrap break-all max-h-64 overflow-y-auto custom-scroll"></pre>
-        <button onclick="copyAppsScript()" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-700 hover:bg-navy-800 text-white transition">📋 Sao chép mã Apps Script</button>
-      </details>
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="syncPending()" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-navy-900 transition">🔄 Đồng bộ dữ liệu đang chờ (<span id="pendingCount">0</span>)</button>
-        <button onclick="openGmailLatest()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">✉️ Mở thư đăng ký gần nhất qua Gmail</button>
-      </div>
     </div>
   </div>
 
@@ -416,66 +379,6 @@
       Hệ thống ôn tập trắc nghiệm <strong>Tư tưởng Hồ Chí Minh (Giáo trình 2026)</strong> • 6 Chương • 1.500 Câu hỏi • 30 Ải • Leo Rank
     </div>
   </footer>
-
-  <!-- MÃ GOOGLE APPS SCRIPT (dùng cho nút Sao chép) -->
-  <script type="text/plain" id="appsScriptSrc">
-/**
- * MÁY CHỦ MIỄN PHÍ CHO ỨNG DỤNG "TTHCM 1500 - LEO RANK"
- * 1) Tạo Google Sheets moi -> Extensions -> Apps Script -> dán toàn bộ mã này.
- * 2) Deploy -> New deployment -> Web app:
- *      Execute as: Me   |   Who has access: Anyone
- * 3) Copy URL kết thúc bằng /exec -> dán vào ô "URL máy chủ" trong ứng dụng.
- * Mỗi đăng ký/cập nhật điểm sẽ: gửi email về ADMIN_EMAIL + ghi vào sheet TTHCM_Accounts.
- * Bảng xếp hạng: gọi GET <URL>?action=leaderboard
- */
-const ADMIN_EMAIL = 'bussulol1407@gmail.com';
-const SHEET_NAME = 'TTHCM_Accounts';
-
-function doPost(e) {
-  try {
-    const data = JSON.parse(e.postData.contents);
-    const isReg = data.type === 'register';
-    const subject = (isReg ? '[TTHCM 1500] Đăng ký mới: ' : '[TTHCM 1500] Cập nhật điểm: ') + (data.name || 'Học viên');
-    const lines = Object.keys(data).map(function (k) {
-      return k + ': ' + (typeof data[k] === 'object' ? JSON.stringify(data[k]) : data[k]);
-    });
-    MailApp.sendEmail(ADMIN_EMAIL, subject, lines.join('\n'));
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    if (ss) {
-      const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-      if (sh.getLastRow() === 0) sh.appendRow(['Thời gian', 'Loại', 'Tên', 'Email', 'Rank', 'RP', 'Xu', 'JSON']);
-      sh.appendRow([new Date(), data.type || '', data.name || '', data.email || '', data.rank || '', data.rp || 0, data.coins || 0, JSON.stringify(data)]);
-    }
-    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
-  }
-}
-
-function doGet(e) {
-  try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sh = ss ? ss.getSheetByName(SHEET_NAME) : null;
-    const players = {};
-    if (sh && sh.getLastRow() > 1) {
-      const rows = sh.getDataRange().getValues().slice(1);
-      rows.forEach(function (r) {
-        try {
-          const d = JSON.parse(r[7]);
-          if (!d.email) return;
-          const key = String(d.email).toLowerCase();
-          if (!players[key] || (d.rp || 0) >= (players[key].rp || 0)) {
-            players[key] = { name: d.name || 'Học viên', email: key, rp: d.rp || 0, coins: d.coins || 0, rank: d.rank || '', chapters: d.chapters || 0 };
-          }
-        } catch (x) {}
-      });
-    }
-    return ContentService.createTextOutput(JSON.stringify({ ok: true, players: Object.values(players) })).setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
-  }
-}
-  </script>
 
   <script>
   'use strict';
@@ -1354,7 +1257,7 @@ function submit(){if(!Q||Q.done)return;closeModal();Q.done=1;clearInterval(tick)
  if(pass){if(m.key)S.passed[m.key]=1;else S[m.arena]=1}
  const rp=Q.retry?0:(ok*10+(pass?50:0))*Q.x2,coin=Q.retry?0:ok*2;S.rp+=rp;S.coins+=coin;
  S.hist.unshift({t:Q.title,ok,n,d:new Date().toLocaleString('vi-VN')});S.hist=S.hist.slice(0,20);persist();
- if(user&&url()&&rp)send({type:'score',name:users[user].name,email:user,rp:S.rp,coins:S.coins,rank:RANKS[rank()][1]});
+ if(rp)share();
  Object.entries({resScoreTen:(p*10).toFixed(1),resPercent:Math.round(p*100)+'%',resCorrect:ok,resWrong:n-ok-un,resUnanswered:un,resTime:fmt(Q.used),resultSubtext:Q.title,gradeBadge:m.need?(pass?'Đạt ✅':'Chưa đạt'):'Xếp loại: '+(p>=.8?'Giỏi':p>=.65?'Khá':p>=.5?'Trung bình':'Yếu')}).forEach(([k,v])=>$(k).textContent=v);
  $('rewardPanel').classList.remove('hidden');$('rewardPanel').innerHTML=`<b>+${rp} RP • +${coin} xu</b>`;
  $('chapterBreakdown').innerHTML=CH.map(c=>{const l=Q.qs.filter(q=>q.c===c);return l.length?`<div class="border rounded-xl p-2 text-sm">Chương ${c}: ${l.filter(q=>q.sel===q.o[0]).length}/${l.length}</div>`:''}).join('');
@@ -1365,7 +1268,6 @@ function setReviewFilter(f){Q.filter=f;draw()}
 function retryWrongQuestions(){const w=Q.qs.filter(q=>q.sel!==q.o[0]);if(!w.length)return toast('Không có câu sai 🎉');start('Làm lại câu sai',w);Q.retry=1;$('retryTag').classList.remove('hidden')}
 const confirmClearHistory=()=>modal('Xóa toàn bộ lịch sử?',()=>{S.hist=[];persist();goHome()});
 
-const url=()=>load('tt_url',''),pend=()=>load('tt_pend',[]);
 function openLeaderboard(){leave(()=>{view('Leaderboard');switchLbTab('local')})}
 const rankOf=d=>d.ultra?8:d.final?7:CH.filter(c=>[...Array(nStage(c)).keys()].every(s=>(d.passed||{})[c+'-'+s])).length;
 function lbRows(list,meName){
@@ -1381,34 +1283,25 @@ async function switchLbTab(t){const box=$('lbContent');
  ['local','server'].forEach(k=>{const e=$(k==='local'?'lbTabLocal':'lbTabServer');e.classList.toggle('bg-amber-400',k===t);e.classList.toggle('text-navy-900',k===t)});
  if(t==='local'){const one=(k,name)=>{const d=load('tt_s_'+k,null)||fresh();return{name,rp:d.rp,rank:RANKS[rankOf(d)][1],me:k===(user||'guest')}};
   const l=Object.keys(users).map(e=>one(e,users[e].name));if(!user||load('tt_s_guest',null))l.push(one('guest','Khách'));return box.innerHTML=lbRows(l)}
- if(!url())return box.textContent='Chưa cấu hình máy chủ. Bảng xếp hạng chung cần máy chủ Google Apps Script.';box.textContent='Đang tải…';
- try{const d=await(await fetch(url()+'?action=leaderboard')).json();box.innerHTML=lbRows(d.players.map(p=>({...p,me:!!user&&String(p.email).toLowerCase()===user})))}catch(e){box.textContent='Không kết nối được máy chủ.'}}
+ box.textContent='Đang tải…';
+ try{const db=await claude.use('db'),id=await (await claude.use('user')).id(),q=await db.collection('scores').orderBy('rp','desc').limit(100).get();
+  box.innerHTML=lbRows(q.docs.map(x=>{const d=x.data();return{name:String(d.name||'Học viên'),rp:+d.rp||0,rank:String(d.rank||''),me:x.id===id}}))}catch(e){box.textContent='Chưa tải được bảng xếp hạng chung.'}}
+async function share(){if(!user)return;try{const db=await claude.use('db'),id=await (await claude.use('user')).id();await db.doc('scores/'+id).set({name:users[user].name,rp:S.rp,rank:RANKS[rank()][1]})}catch(e){toast('Chưa gửi được điểm lên bảng chung.')}}
 function openShop(){leave(()=>{view('Shop');$('shopCoins').textContent=S.coins;$('achieveList').innerHTML=RANKS.slice(1,rank()+1).map(r=>`<div>${r[0]} ${r[1]}</div>`).join('')||'Chưa có thành tích.';
  $('shopGrid').innerHTML=[['fifty','💡 50:50',40],['time','⏱️ +30 giây',30],['x2','⚡ x2 RP',100]].map(([k,n,c])=>card(n,`Đang có ${S.inv[k]} • giá ${c} xu`,'Mua',`buy('${k}',${c})`,S.coins<c)).join('')})}
 function buy(k,c){if(S.coins<c)return;S.coins-=c;S.inv[k]++;persist();openShop()}
-function openProfile(){leave(()=>{view('Profile');$('profileContent').innerHTML=`<div class="bg-white rounded-2xl border p-6"><h3 class="text-xl font-extrabold">${esc(user?users[user].name:'Khách')}</h3><p class="my-2">${RANKS[rank()].join(' ')} • ${S.rp} RP • ${S.coins} xu</p><button class="pu-btn" onclick="${user?'logout()':'openAuth()'}">${user?'Đăng xuất':'Đăng ký / Đăng nhập'}</button> <button class="pu-btn" onclick="openServerConfig()">⚙️ Máy chủ</button></div>`})}
+function openProfile(){leave(()=>{view('Profile');$('profileContent').innerHTML=`<div class="bg-white rounded-2xl border p-6"><h3 class="text-xl font-extrabold">${esc(user?users[user].name:'Khách')}</h3><p class="my-2">${RANKS[rank()].join(' ')} • ${S.rp} RP • ${S.coins} xu</p><button class="pu-btn" onclick="${user?'logout()':'openAuth()'}">${user?'Đăng xuất':'Đăng ký / Đăng nhập'}</button></div>`})}
 const openAuth=()=>$('authOverlay').classList.replace('hidden','flex'),closeAuth=()=>$('authOverlay').classList.replace('flex','hidden');
 function setAuthTab(t){$('authRegisterForm').classList.toggle('hidden',t!=='register');$('authLoginForm').classList.toggle('hidden',t!=='login')}
 const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h};
-function enter(e){user=e;save('tt_user',e);S=load('tt_s_'+(e||'guest'),null)||fresh();closeAuth();header();openProfile()}
-const mail=d=>open('https://mail.google.com/mail/?view=cm&to=bussulol1407@gmail.com&su='+encodeURIComponent('[TTHCM] Đăng ký: '+d.name)+'&body='+encodeURIComponent(JSON.stringify(d)));
-async function send(d){try{const r=await(await fetch(url(),{method:'POST',body:JSON.stringify(d)})).json();return r.ok}catch(e){return false}}
+function enter(e){user=e;save('tt_user',e);S=load('tt_s_'+(e||'guest'),null)||fresh();closeAuth();header();openProfile();share()}
 async function doRegister(){const name=$('regName').value.trim(),email=$('regEmail').value.trim().toLowerCase(),pw=$('regPass').value;
  if(!name||!/.+@.+\..+/.test(email)||pw.length<4)return $('authMsg').textContent='Thông tin chưa hợp lệ.';if(users[email])return $('authMsg').textContent='Email đã đăng ký.';
  users[email]={name,h:hash(pw)};save('tt_users',users);save('tt_s_'+email,S);localStorage.removeItem('tt_s_guest');
- const d={type:'register',name,email,rp:S.rp,coins:S.coins,rank:RANKS[rank()][1]};save('tt_last',d);enter(email);
- if(!url())mail(d);else if(!await send(d))save('tt_pend',[...pend(),d])}
+ enter(email)}
 function doLogin(){const v=$('loginName').value.trim().toLowerCase(),e=Object.keys(users).find(k=>k===v||users[k].name.toLowerCase()===v);
  if(!e||users[e].h!==hash($('loginPass').value))return $('authMsg').textContent='Sai tài khoản hoặc mật khẩu.';enter(e)}
 const logout=()=>enter(null);
-function openServerConfig(){$('serverUrlInput').value=url();$('pendingCount').textContent=pend().length;$('appsScriptCode').textContent=$('appsScriptSrc').textContent;$('serverOverlay').classList.replace('hidden','flex')}
-const closeServerConfig=()=>$('serverOverlay').classList.replace('flex','hidden');
-function saveServerUrl(){save('tt_url',$('serverUrlInput').value.trim());$('serverMsg').textContent='Đã lưu.'}
-function clearServerUrl(){save('tt_url','');$('serverUrlInput').value='';$('serverMsg').textContent='Đã xóa.'}
-async function testServer(){try{const d=await(await fetch(url()+'?action=leaderboard')).json();$('serverMsg').textContent=d.ok?'Kết nối tốt ✅':'Máy chủ báo lỗi.'}catch(e){$('serverMsg').textContent='Không kết nối được.'}}
-async function syncPending(){const rest=[];for(const d of pend())if(!await send(d))rest.push(d);save('tt_pend',rest);$('pendingCount').textContent=rest.length}
-const copyAppsScript=()=>navigator.clipboard.writeText($('appsScriptSrc').textContent).then(()=>toast('Đã sao chép'));
-const openGmailLatest=()=>{const d=load('tt_last',null);d?mail(d):toast('Chưa có đăng ký.')};
 goHome();
 
   </script>
